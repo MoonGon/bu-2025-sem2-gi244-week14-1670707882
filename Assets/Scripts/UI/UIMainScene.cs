@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UIMainScene : MonoBehaviour
 {
@@ -21,14 +22,25 @@ public class UIMainScene : MonoBehaviour
     protected IUIInfoContent m_CurrentContent;
     protected List<Building.InventoryEntry> m_ContentBuffer = new List<Building.InventoryEntry>();
 
+    public Button ExitButton;
 
     private void Awake()
     {
         Instance = this;
         InfoPopup.gameObject.SetActive(false);
         ResourceDB.Init();
-    }
 
+        ExitButton.onClick.AddListener(BacktoMenu);
+
+        ExitButton.onClick.AddListener(() =>
+        {
+            SceneManager.LoadScene("Menu");
+        });
+    }
+    private void BacktoMenu()
+    {
+               SceneManager.LoadScene("Menu");
+    }
     private void OnDestroy()
     {
         Instance = null;
